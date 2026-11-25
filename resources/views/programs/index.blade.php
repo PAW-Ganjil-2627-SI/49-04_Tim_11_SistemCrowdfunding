@@ -11,6 +11,62 @@
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
     <link rel="stylesheet" href="{{ asset('style.css') }}" type="text/css" />
+
+    <style>
+      /* 1. TAMPILAN MELEBAR DESKTOP (BUKAN PORTRAIT) */
+      .container {
+        max-width: 95% !important;
+        width: 95% !important;
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
+      }
+
+      /* 2. JUMBOTRON DESKTOP HERO */
+      .jumbotron {
+        width: 100% !important;
+        background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)), url('{{ asset("Crowd_Funding.png") }}') center center / cover no-repeat !important;
+        color: white !important;
+        border-radius: 1rem;
+        padding: 4.5rem 3rem !important;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+
+      /* 3. CAROUSEL LANDSCAPE LEBAR (HILANGKAN EFEK FOTO PORTRAIT PANJANG) */
+      #carouselExampleControls,
+      .custom-carousel {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      }
+
+      /* Kunci tinggi gambar landscape agar TIDAK memanjang vertikal seperti tampilan HP */
+      .carousel-item img,
+      .carousel-img {
+        width: 100% !important;
+        height: 400px !important;       /* Tinggi standar banner desktop */
+        object-fit: cover !important;   /* Menjaga foto tetap landscape proporsional */
+        object-position: center 30% !important;
+      }
+
+      /* Keterangan Carousel */
+      .carousel-caption {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        border-radius: 0.75rem;
+        padding: 1rem 1.5rem;
+        bottom: 2rem;
+      }
+
+      /* Kartu Program */
+      .card-img-top {
+        height: 200px !important;
+        object-fit: cover !important;
+        width: 100% !important;
+      }
+    </style>
   </head>
   <body>
     <!-- Navbar -->
@@ -70,7 +126,9 @@
           Platform ini hadir sebagai ruang bersama untuk memperjuangkan keadilan sosial, kemanusiaan, dan keberlanjutan lingkungan.
         </p>
         <p class="lead mb-0">
-          <a class="btn btn-primary btn-lg" href="#" role="button">Pelajari Lebih Lanjut</a>
+          <button type="button" class="btn btn-primary btn-lg font-weight-bold" data-toggle="modal" data-target="#loginModal" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Pelajari Lebih Lanjut <i class="fas fa-arrow-right ml-1"></i>
+          </button>
         </p>
       </div>
     </div>
@@ -285,6 +343,80 @@
         </div>
       </div>
     </footer>
+
+    <!-- Modal Pop-up Login Admin -->
+    <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header bg-dark text-white border-0">
+            <h5 class="modal-title font-weight-bold" id="loginModalLabel">
+              <i class="fas fa-lock text-warning mr-2"></i>Login Admin
+            </h5>
+            <button type="button" class="close text-white" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="modal-body p-4 bg-light">
+            @if($errors->has('email') || $errors->has('password'))
+              <div class="alert alert-danger py-2 small mb-3">
+                <i class="fas fa-exclamation-circle mr-1"></i> {{ $errors->first() }}
+              </div>
+            @endif
+
+            <form method="POST" action="{{ route('login.post') }}">
+              @csrf
+              <div class="form-group mb-3">
+                <label class="small font-weight-bold">Alamat Email</label>
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text bg-white"><i class="fas fa-envelope text-muted"></i></span>
+                  </div>
+                  <input 
+                    type="email" 
+                    name="email" 
+                    class="form-control" 
+                    placeholder="admin@pedulisosial.id" 
+                    value="{{ old('email') }}" 
+                    required 
+                    autofocus
+                  >
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label class="small font-weight-bold">Password</label>
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text bg-white"><i class="fas fa-key text-muted"></i></span>
+                  </div>
+                  <input 
+                    type="password" 
+                    name="password" 
+                    class="form-control" 
+                    placeholder="••••••••" 
+                    required
+                  >
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block font-weight-bold py-2 mt-3">
+                <i class="fas fa-sign-in-alt mr-1"></i> Masuk Sekarang
+              </button>
+
+              <div class="text-center my-3 position-relative">
+                <hr />
+                <span class="bg-light px-2 text-muted small position-relative" style="top: -12px;">atau</span>
+              </div>
+
+              <a href="{{ route('auth.google') }}" class="btn btn-outline-danger btn-block font-weight-bold py-2 d-flex align-items-center justify-content-center">
+                <i class="fab fa-google mr-2"></i> Masuk dengan Akun Google
+              </a>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Bootstrap Scripts -->
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>

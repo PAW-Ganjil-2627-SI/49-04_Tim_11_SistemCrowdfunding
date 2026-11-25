@@ -24,13 +24,16 @@
     padding-right: 4vw !important;
   }
 
-  /* 2. Banner Jumbotron Melebar Penuh */
+  /* 2. Banner Jumbotron dengan Background Gambar & Overlay Gelap */
   .jumbotron,
   .jumbotron-custom {
     width: 100% !important;
     max-width: 100% !important;
     border-radius: 1rem;
-    padding: 3.5rem 2.5rem;
+    padding: 4.5rem 2.5rem;
+    background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)), url('{{ asset("Crowd_Funding.png") }}') center center / cover no-repeat !important;
+    color: white !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
   }
 
   /* 3. Carousel Melebar Mengikuti Seluruh Layar */
@@ -48,7 +51,7 @@
   .carousel-item img,
   .carousel-img {
     width: 100% !important;
-    height: 400px !important;     /* Tinggi tetap pas, lebar mengikuti layar */
+    height: 400px !important;
     object-fit: cover !important;
   }
   </style>
@@ -82,11 +85,27 @@
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link" href="#">Kontak Kami</a></li>
-          <li class="nav-item">
-            <a class="nav-link text-warning fw-bold" href="{{ url('/programs') }}">
-              <i class="fas fa-cog me-1"></i> Kelola Program
-            </a>
-          </li>
+          
+          {{-- Tombol Login / Kelola Program --}}
+      @auth
+  <li class="nav-item">
+    <a class="nav-link text-warning fw-bold" href="{{ url('/programs') }}">
+      <i class="fas fa-cog me-1"></i> Kelola Program
+    </a>
+  </li>
+  <li class="nav-item">
+    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+      @csrf
+      <button type="submit" class="btn btn-sm btn-outline-danger ms-2 mt-1 fw-bold">Logout</button>
+    </form>
+  </li>
+@else
+  <li class="nav-item">
+    <button type="button" class="btn btn-sm btn-primary ms-lg-2 mt-1 fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal">
+      <i class="fas fa-sign-in-alt me-1"></i> Login Admin
+    </button>
+  </li>
+@endauth
         </ul>
 
         <form class="d-flex" role="search">
@@ -108,9 +127,9 @@
       <p class="text-secondary small mb-4">
         Platform ini hadir sebagai ruang bersama untuk memperjuangkan keadilan sosial, kemanusiaan, dan keberlanjutan lingkungan.
       </p>
-      <a class="btn btn-primary btn-lg px-4 fw-semibold" href="#program-section" role="button">
-        Mulai Donasi <i class="fas fa-arrow-down ms-1"></i>
-      </a>
+      <button type="button" class="btn btn-primary btn-lg px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#loginModal">
+        Pelajari Lebih Lanjut <i class="fas fa-arrow-right ms-1"></i>
+      </button>
     </div>
   </div>
 
@@ -352,7 +371,91 @@
     </div>
   </footer>
 
+  <!-- Modal Pop-up Login Admin -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow" style="border-radius: 1rem; overflow: hidden;">
+        <div class="modal-header bg-dark text-white border-0 px-4 pt-4 pb-3">
+          <div>
+            <h5 class="modal-title fw-bold" id="loginModalLabel">
+              <i class="fas fa-lock text-warning me-2"></i>Login Admin
+            </h5>
+            <small class="text-secondary">Masuk untuk mengelola program bantuan</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4 bg-light">
+          {{-- Notifikasi Error Login --}}
+          @if($errors->has('email') || $errors->has('password'))
+            <div class="alert alert-danger py-2 small mb-3">
+              <i class="fas fa-exclamation-circle me-1"></i> {{ $errors->first() }}
+            </div>
+            
+          @endif
+
+          <form method="POST" action="{{ route('login.post') }}">
+            @csrf
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Alamat Email</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fas fa-envelope text-muted"></i></span>
+                <input 
+                  type="email" 
+                  name="email" 
+                  class="form-control" 
+                  placeholder="admin@pedulisosial.id" 
+                  value="{{ old('email') }}" 
+                  required 
+                  autofocus
+                >
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fas fa-key text-muted"></i></span>
+                <input 
+                  type="password" 
+                  name="password" 
+                  class="form-control" 
+                  placeholder="••••••••" 
+                  required
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2 mt-2">
+              <i class="fas fa-sign-in-alt me-1"></i> Masuk Sekarang
+            </button>
+
+            <!-- Garis Pemisah & Tombol Login Google -->
+            <div class="text-center my-3 position-relative">
+              <hr class="text-secondary" />
+              <span class="position-absolute top-50 start-50 translate-middle bg-light px-2 text-muted small">atau</span>
+            </div>
+
+            <a href="{{ route('auth.google') }}" class="btn btn-outline-danger w-100 fw-bold py-2 d-flex align-items-center justify-content-center gap-2">
+              <i class="fab fa-google"></i> Masuk dengan Akun Google
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bootstrap 5 JS Bundle (Sudah termasuk Popper, Tanpa jQuery) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  {{-- Script Otomatis Membuka Pop-up Kembali jika Password/Email Salah --}}
+  @if($errors->has('email') || $errors->has('password'))
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        var myModal = new bootstrap.Modal(document.getElementById('loginModal'));
+        myModal.show();
+      });
+    </script>
+  @endif
 </body>
 </html>

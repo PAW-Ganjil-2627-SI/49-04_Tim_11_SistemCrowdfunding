@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('program_bantuan');
+        Schema::dropIfExists('program_bantuans');
     }
 };
