@@ -7,6 +7,31 @@ use App\Models\Donatur;
 
 class DonaturController extends Controller
 {
+    // Donatur membuka form tambah data
+    public function create()
+    {
+        return view('donatur.create', [
+            'formAction' => route('donatur.store'),
+            'backRoute' => url('/')
+        ]);
+    }
+
+    // Donatur menyimpan data melalui form publik
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'nama' => 'required',
+            'kontak' => 'required',
+            'email' => 'required|email',
+            'tampilkan' => 'required|in:Ya,Tidak',
+        ]);
+
+        Donatur::create($data);
+
+        return redirect()->route('donatur.create')
+            ->with('success', 'Data donatur berhasil disimpan.');
+    }
+
     // Admin melihat seluruh data donatur
     public function index()
     {
@@ -15,85 +40,7 @@ class DonaturController extends Controller
         return view('donatur.index', compact('donatur'));
     }
 
-    // Donatur membuka form tambah data
-    public function create()
-    {
-        // Cek apakah akun sudah memiliki data donatur
-        if (auth()->user()->donatur()->exists()) {
-            return redirect()->route('donatur.dashboard')
-                ->with('info', 'Anda sudah memiliki data donatur.');
-        }
-
-        return view('donatur.create', [
-            'formAction' => route('donatur.store'),
-            'backRoute' => route('donatur.dashboard')
-        ]);
-    }
-
-    // Donatur menyimpan data dirinya sendiri
-    public function store(Request $request)
-    {
-        // Cegah satu akun membuat data donatur berulang kali
-        if (auth()->user()->donatur()->exists()) {
-            return redirect()->route('donatur.dashboard')
-                ->with('info', 'Anda sudah memiliki data donatur.');
-        }
-
-        $data = $request->validate([
-            'nama' => 'required',
-            'kontak' => 'required',
-            'email' => 'required|email',
-            'tampilkan' => 'required',
-        ]);
-
-        // Hubungkan data dengan akun yang sedang login
-        auth()->user()->donatur()->create($data);
-
-        return redirect()->route('donatur.dashboard')
-            ->with('success', 'Data donatur berhasil disimpan.');
-    }
-
-    // Donatur membuka form edit data miliknya sendiri
-    public function editOwn()
-    {
-        $donatur = auth()->user()->donatur;
-
-        if (!$donatur) {
-            return redirect()->route('donatur.dashboard')
-                ->with('info', 'Anda belum memiliki data donatur.');
-        }
-
-        return view('donatur.edit', [
-            'donatur' => $donatur,
-            'formAction' => route('donatur.update-own'),
-            'backRoute' => route('donatur.dashboard')
-        ]);
-    }
-
-    // Donatur memperbarui data miliknya sendiri
-    public function updateOwn(Request $request)
-    {
-        $donatur = auth()->user()->donatur;
-
-        if (!$donatur) {
-            return redirect()->route('donatur.dashboard')
-                ->with('info', 'Data donatur tidak ditemukan.');
-        }
-
-        $data = $request->validate([
-            'nama' => 'required',
-            'kontak' => 'required',
-            'email' => 'required|email',
-            'tampilkan' => 'required',
-        ]);
-
-        $donatur->update($data);
-
-        return redirect()->route('donatur.dashboard')
-            ->with('success', 'Data donatur berhasil diperbarui.');
-    }
-
-    // Admin membuka form tambah data donatur
+    // Admin membuka form tambah data
     public function createAdmin()
     {
         return view('donatur.create', [
@@ -102,24 +49,23 @@ class DonaturController extends Controller
         ]);
     }
 
-    // Admin menyimpan data donatur baru
+    // Admin menyimpan data donatur
     public function storeAdmin(Request $request)
     {
         $data = $request->validate([
             'nama' => 'required',
             'kontak' => 'required',
             'email' => 'required|email',
-            'tampilkan' => 'required',
+            'tampilkan' => 'required|in:Ya,Tidak',
         ]);
 
-        // Data yang ditambahkan Admin tidak terhubung ke akun tertentu
         Donatur::create($data);
 
         return redirect()->route('donatur.index')
             ->with('success', 'Data donatur berhasil ditambahkan.');
     }
 
-    // Admin membuka form edit data donatur
+    // Admin membuka form edit
     public function edit(Donatur $donatur)
     {
         return view('donatur.edit', [
@@ -136,7 +82,7 @@ class DonaturController extends Controller
             'nama' => 'required',
             'kontak' => 'required',
             'email' => 'required|email',
-            'tampilkan' => 'required',
+            'tampilkan' => 'required|in:Ya,Tidak',
         ]);
 
         $donatur->update($data);

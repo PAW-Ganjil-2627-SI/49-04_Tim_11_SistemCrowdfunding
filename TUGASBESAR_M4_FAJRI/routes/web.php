@@ -6,45 +6,15 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman utama
 Route::get('/', function () {
-    if (!auth()->check()) {
-        return view('welcome');
-    }
-
-    if (auth()->user()->role == 'admin') {
-        return redirect()->route('admin.dashboard');
-    }
-
-    if (auth()->user()->role == 'donatur') {
-        return redirect()->route('donatur.dashboard');
-    }
-
-    abort(403, 'Anda tidak memiliki akses ke halaman ini.');
+    return view('welcome');
 });
 
-// Halaman khusus Donatur
-Route::middleware(['auth', 'role:donatur'])->group(function () {
+// Form donatur (bisa diakses tanpa login)
+Route::get('/donatur/create', [DonaturController::class, 'create'])
+    ->name('donatur.create');
 
-    Route::get('/donatur/dashboard', function () {
-        $donatur = auth()->user()->donatur;
-
-        return view('donatur.dashboard', compact('donatur'));
-    })->name('donatur.dashboard');
-
-    // Donatur menambahkan data dirinya sendiri
-    Route::get('/donatur/create', [DonaturController::class, 'create'])
-        ->name('donatur.create');
-
-    Route::post('/donatur', [DonaturController::class, 'store'])
-        ->name('donatur.store');
-
-    // Donatur mengedit data miliknya sendiri
-    Route::get('/donatur/data/edit', [DonaturController::class, 'editOwn'])
-        ->name('donatur.edit-own');
-
-    Route::put('/donatur/data', [DonaturController::class, 'updateOwn'])
-        ->name('donatur.update-own');
-
-});
+Route::post('/donatur', [DonaturController::class, 'store'])
+    ->name('donatur.store');
 
 // Halaman khusus Admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -53,6 +23,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
 
+    // Admin melihat seluruh data donatur
+    Route::get('/donatur', [DonaturController::class, 'index'])
+        ->name('donatur.index');
+
     // Admin menambahkan data donatur
     Route::get('/admin/donatur/create', [DonaturController::class, 'createAdmin'])
         ->name('admin.donatur.create');
@@ -60,10 +34,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/donatur', [DonaturController::class, 'storeAdmin'])
         ->name('admin.donatur.store');
 
-    // Admin mengelola seluruh data donatur
-    Route::get('/donatur', [DonaturController::class, 'index'])
-        ->name('donatur.index');
-
+    // Admin mengedit dan menghapus data donatur
     Route::get('/donatur/{donatur}/edit', [DonaturController::class, 'edit'])
         ->name('donatur.edit');
 
@@ -72,10 +43,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::delete('/donatur/{donatur}', [DonaturController::class, 'destroy'])
         ->name('donatur.destroy');
-
 });
 
-// Profile
+// Profile Admin
 Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -86,8 +56,7 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
-
 });
 
-// Authentication
+// Authentication Admin
 require __DIR__.'/auth.php';

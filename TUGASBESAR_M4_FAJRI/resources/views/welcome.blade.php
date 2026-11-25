@@ -57,26 +57,19 @@
             font-weight: bold;
         }
 
-        .login {
+        .donatur {
             background: #2563eb;
             color: white;
         }
 
-        .register {
+        .admin {
             background: white;
             color: #2563eb;
             border: 2px solid #2563eb;
         }
-
-        .login:hover {
-            background: #1d4ed8;
-        }
-
-        .register:hover {
-            background: #eff6ff;
-        }
     </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -89,12 +82,12 @@
         </p>
 
         <div class="buttons">
-            <a href="{{ route('login') }}" class="btn login">
-                Login
+            <a href="{{ route('donatur.create') }}" class="btn donatur">
+                Isi Data Donatur
             </a>
 
-            <a href="{{ route('register') }}" class="btn register">
-                Registrasi
+            <a href="{{ route('login') }}" class="btn admin">
+                Login Admin
             </a>
         </div>
     </div>

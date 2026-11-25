@@ -7,42 +7,19 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="{{ url('/') }}">
+            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
                 <img src="{{ asset('Peduli_Sosial.png') }}" alt="Logo" height="42">
             </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navContent">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/') }}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-warning fw-bold" href="{{ url('/programs') }}">
-                            <i class="fas fa-cog"></i> Kelola Program
-                        </a>
-                    </li>
-                </ul>
-            </div>
         </div>
     </nav>
 
-    <!-- Konten Data Donatur -->
     <div class="container">
         <div class="table-container">
 
@@ -60,7 +37,7 @@
                 </div>
             @endif
 
-            <table>
+            <table class="table table-bordered">
                 <thead>
                     <tr>
                         <th>No</th>
@@ -89,12 +66,13 @@
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('donatur.edit', $data->id) }}" class="btn btn-edit">
+                                <a href="{{ route('donatur.edit', $data->id) }}"
+                                    class="btn btn-edit">
                                     Edit
                                 </a>
 
                                 <form action="{{ route('donatur.destroy', $data->id) }}"
-                                      method="POST" style="display: inline;">
+                                    method="POST" style="display: inline;">
                                     @csrf
                                     @method('DELETE')
 
@@ -107,7 +85,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align: center;">
+                            <td colspan="6" class="text-center">
                                 Belum ada data donatur.
                             </td>
                         </tr>
@@ -115,20 +93,17 @@
                 </tbody>
             </table>
 
-            <div style="margin-top: 25px;">
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">
-                    ← Kembali ke Dashboard
-                </a>
-            </div>
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">
+                Kembali ke Dashboard
+            </a>
 
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="bg-dark text-light pt-4 pb-3 mt-5 border-top border-warning border-3">
         <div class="container text-center">
             <small class="text-secondary">
-                Copyright &copy; 2026 Peduli Sosial. All rights reserved.
+                Copyright © 2026 Peduli Sosial. All rights reserved.
             </small>
         </div>
     </footer>

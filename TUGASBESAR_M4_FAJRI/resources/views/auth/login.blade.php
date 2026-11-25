@@ -1,7 +1,7 @@
 <x-guest-layout>
 
-    <h2 style="text-align: center;">Login</h2>
-    <p style="text-align: center;">Silakan masuk menggunakan akun Anda.</p>
+    <h2 style="text-align: center;">Login Admin</h2>
+    <p style="text-align: center;">Silakan masuk menggunakan akun Admin.</p>
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -54,9 +54,6 @@
                         cursor: pointer;
                         color: #64748b;
                         padding: 5px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
                     "
                 >
                     <svg
@@ -92,26 +89,26 @@
 
         <!-- Tombol Login -->
         <div style="display: flex; justify-content: center; width: 100%; margin-top: 24px;">
-            <x-primary-button>
+            <button
+                type="submit"
+                style="
+                    background-color: #2563eb;
+                    color: white;
+                    padding: 10px 30px;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 16px;
+                "
+            >
                 Login
-            </x-primary-button>
+            </button>
         </div>
 
     </form>
 
-    <!-- Link Registrasi -->
-    <div style="text-align: center; margin-top: 24px;">
-        <span>Belum punya akun?</span>
-        <a
-            href="{{ route('register') }}"
-            style="color: #2563eb; font-weight: 600; text-decoration: underline;"
-        >
-            Registrasi
-        </a>
-    </div>
-
     <!-- Kembali ke Halaman Utama -->
-    <div style="text-align: center; margin-top: 16px;">
+    <div style="text-align: center; margin-top: 24px;">
         <a
             href="{{ url('/') }}"
             style="color: #64748b; text-decoration: underline;"
@@ -129,11 +126,7 @@
 
             if (password.type === 'password') {
                 password.type = 'text';
-
-                button.setAttribute(
-                    'aria-label',
-                    'Sembunyikan password'
-                );
+                button.setAttribute('aria-label', 'Sembunyikan password');
 
                 eyeIcon.innerHTML = `
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
@@ -141,11 +134,7 @@
                 `;
             } else {
                 password.type = 'password';
-
-                button.setAttribute(
-                    'aria-label',
-                    'Tampilkan password'
-                );
+                button.setAttribute('aria-label', 'Tampilkan password');
 
                 eyeIcon.innerHTML = `
                     <path d="M3 3l18 18"/>
