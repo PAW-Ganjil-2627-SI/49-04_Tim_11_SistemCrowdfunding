@@ -1,0 +1,48 @@
+/* Style Utama Peduli Sosial - Tampilan Desktop Melebar */
+.container {
+  max-width: 95% !important;
+  width: 95% !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}
+
+.jumbotron {
+  width: 100% !important;
+  background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)), url('Crowd_Funding.png') center center / cover no-repeat !important;
+  color: white !important;
+  border-radius: 1rem;
+  padding: 4.5rem 3rem !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+#carouselExampleControls,
+.custom-carousel {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.carousel-item img,
+.carousel-img {
+  width: 100% !important;
+  height: 400px !important;       /* Kunci tinggi landscape agar tidak memanjang vertikal */
+  object-fit: cover !important;   /* Menjaga foto tetap landscape proporsional */
+  object-position: center 30% !important;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  bottom: 2rem;
+}
+
+.card-img-top {
+  height: 200px !important;
+  object-fit: cover !important;
+  width: 100% !important;
+}
